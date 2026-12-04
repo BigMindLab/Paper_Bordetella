@@ -10,6 +10,8 @@ in *Bordetella pertussis*.
 > supplementary tables are not included in this repository and will be released
 > with the publication.
 
+---
+
 ## Overview
 
 The pipeline moves from publicly available genomes to a prioritised set of
@@ -31,46 +33,73 @@ Candidate peptides with a positive match against the human proteome are
 excluded (BLASTP-short). Benchmarking comparisons use reference annotations
 from UniProtKB and experimental epitopes from IEDB.
 
+---
+
 ## Repository structure
 
 ```
 .
-├── data/                      # Reference inputs (HLA allele lists, tool configs)
-├── 01_pangenome/              # Pangenome reconstruction and family selection
-├── 02_benchmark_topology/     # Signal peptide and transmembrane benchmarking
-├── 03_epitope_prediction/     # Binding prediction, filtering and coverage
+├── data/         # Reference inputs (HLA allele list, mhcflurry scan command)
+├── scripts/      # Analysis scripts, numbered by pipeline order
 └── README.md
 ```
 
-## Requirements
+Scripts in `scripts/` are prefixed with a number so that the order of the
+pipeline is readable from the file listing: `01`–`03` cover the pangenome,
+`04`–`12` the protein characterisation benchmark, and `13`–`15` the epitope
+prediction and population coverage steps.
 
-**R** (≥ 4.2) with:
+---
 
-```r
-install.packages(c("tidyverse", "readxl", "openxlsx", "writexl",
-                   "ggpubr", "ggrepel", "patchwork", "zoo",
-                   "RColorBrewer", "scales"))
+## Installation
 
+Install the R dependencies with the following:
+
+``` r
+# Install CRAN packages
+install.packages("tidyverse")
+install.packages("readxl")
+install.packages("openxlsx")
+install.packages("writexl")
+install.packages("ggpubr")
+install.packages("ggrepel")
+install.packages("patchwork")
+install.packages("zoo")
+install.packages("RColorBrewer")
+install.packages("scales")
+
+# Install Bioconductor packages
 if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
 BiocManager::install("Biostrings")
 ```
 
-**External tools**, installed separately and run outside R: Prokka, Panaroo,
-BLAST+, MHCflurry. Topology and signal peptide predictions were obtained from
-the DeepTMHMM, TOPCONS2 and SignalP web servers; HLA binding predictions from
-NetMHCpan, NetMHCIIpan and MixMHC2pred.
+External tools are installed separately and run outside R: Prokka, Panaroo,
+BLAST+ and MHCflurry. Topology and signal peptide predictions were obtained
+from the DeepTMHMM, TOPCONS2 and SignalP web servers; HLA binding predictions
+from NetMHCpan, NetMHCIIpan and MixMHC2pred.
+
+---
 
 ## Usage
 
 Scripts expect to be run from the repository root and read their inputs from
-`data/`. Each stage is independent and consumes the output of the previous one.
+`data/`:
 
-```bash
-Rscript 01_pangenome/panaroo_gene_interes.R
+``` bash
+Rscript scripts/01_pangenome_panaroo.R
 ```
 
-Large intermediate files (genome assemblies, alignments, raw prediction output)
-are not tracked in this repository.
+Each stage consumes the output of the previous one. Large intermediate files
+(genome assemblies, alignments, raw prediction output) are not tracked in this
+repository.
+
+---
+
+## Developed by
+
+- BigMind Lab — https://github.com/BigMindLab
+
+---
 
 ## Citation
 
@@ -78,4 +107,4 @@ A citation will be added once the manuscript is available.
 
 ## Contact
 
-BigMind Lab — https://github.com/BigMindLab
+https://github.com/BigMindLab
