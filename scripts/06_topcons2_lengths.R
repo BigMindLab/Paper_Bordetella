@@ -1,5 +1,4 @@
 
-setwd("C:/Users/jalme/OneDrive/Escritorio/Immunoinformatics")
 library(openxlsx)
 library(tidyverse)
 library(dplyr)

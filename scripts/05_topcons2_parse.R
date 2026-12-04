@@ -3,7 +3,6 @@ library(tidyverse)
 library(dplyr)
 library(tidyr)
 
-setwd("C:/Users/jalme/OneDrive/Escritorio/Immunoinformatics")
 root_dir <- "rst_7ngr9w3l/rst_7ngr9w3l"
 
 # Encuentra todas las carpetas seq_*

@@ -1,5 +1,4 @@
 
-setwd("C:/Users/jalme/OneDrive/Escritorio/Immunoinformatics")
 
 # Paquetes
 library(readxl)
