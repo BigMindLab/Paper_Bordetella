@@ -1,6 +1,5 @@
 
 
-setwd("C:/Users/jalme/OneDrive/Escritorio/Immunoinformatics")
 
 ##BIOCONDUCTOR
 if (!requireNamespace("BiocManager", quietly = TRUE))

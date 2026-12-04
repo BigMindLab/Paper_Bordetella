@@ -1,5 +1,4 @@
 
-setwd("C:/Users/jalme/OneDrive/Escritorio/Immunoinformatics")
 
 install.packages("tidyverse")
 library(openxlsx)
